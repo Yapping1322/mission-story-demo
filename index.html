@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Mission &amp; Story | Clear Click</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#001661;
+    --blue-mid:#4b61d1;
+    --blue-bright:#3898ec;
+    --blue-deep:#3d3dcc;
+    --yellow:#ffe734;
+    --slate:#5d6c7b;
+    --grey:#758696;
+    --paper:#fafafa;
+    --sand:#edece7;
+    --lilac:#dadff6;
+    --white:#ffffff;
+    --r:.75rem;
+    --r-lg:1.5rem;
+    --maxw:76rem;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Manrope',system-ui,sans-serif;
+    color:var(--navy);
+    background:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.5rem}
+  .eyebrow{
+    font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--blue-mid);margin-bottom:1rem;
+  }
+  h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:800}
+  h1{font-size:clamp(2.4rem,5.5vw,4.2rem)}
+  h2{font-size:clamp(1.8rem,3.5vw,2.7rem)}
+  h3{font-size:1.25rem;font-weight:700}
+  p{color:var(--slate);font-size:1.05rem}
+
+  /* Nav */
+  header{position:sticky;top:0;z-index:50;background:#ffffffe6;backdrop-filter:blur(10px);border-bottom:1px solid var(--sand)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:4.5rem}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;color:var(--navy)}
+  .logo .dot{width:1.4rem;height:1.4rem;border-radius:.4rem;background:linear-gradient(135deg,var(--navy),var(--blue-mid));display:inline-block}
+  .navlinks{display:flex;gap:2rem;align-items:center}
+  .navlinks a{font-size:.95rem;font-weight:600;color:var(--navy);opacity:.85}
+  .navlinks a:hover{opacity:1;color:var(--blue-mid)}
+  .btn{
+    display:inline-block;background:var(--blue-mid);color:#fff;font-weight:700;
+    padding:.7rem 1.4rem;border-radius:999px;font-size:.95rem;transition:.2s;
+  }
+  .btn:hover{background:var(--navy)}
+  .btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+  .btn-ghost:hover{background:var(--navy);color:#fff}
+  @media(max-width:820px){.navlinks a:not(.btn){display:none}}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:6rem 0 7rem}
+  .hero:after{content:"";position:absolute;right:-12%;top:-30%;width:46rem;height:46rem;border-radius:50%;
+    background:radial-gradient(circle at center,rgba(75,97,209,.55),transparent 62%);pointer-events:none}
+  .hero .eyebrow{color:var(--yellow)}
+  .hero h1{color:#fff;max-width:16ch}
+  .hero p{color:#c7cdec;font-size:1.25rem;max-width:52ch;margin-top:1.4rem}
+  .hero .cta{margin-top:2.4rem;display:flex;gap:1rem;flex-wrap:wrap}
+  .hero .btn-ghost{color:#fff;border-color:#ffffff55}
+  .hero .btn-ghost:hover{background:#fff;color:var(--navy)}
+
+  /* Stat strip */
+  .stats{background:var(--paper);border-bottom:1px solid var(--sand)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;padding:2.6rem 1.5rem}
+  .stat .n{font-size:2.4rem;font-weight:800;color:var(--navy);line-height:1}
+  .stat .l{font-size:.9rem;color:var(--grey);margin-top:.4rem;font-weight:600}
+  @media(max-width:820px){.stats .wrap{grid-template-columns:repeat(2,1fr)}}
+
+  /* Sections */
+  section.pad{padding:5.5rem 0}
+  .lede{max-width:60ch}
+  .lede h2{margin-bottom:1.2rem}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  @media(max-width:820px){.split{grid-template-columns:1fr;gap:2.5rem}}
+  .story p+p{margin-top:1.1rem}
+
+  .quote{border-left:4px solid var(--yellow);padding:1.2rem 0 1.2rem 1.6rem;margin:0}
+  .quote p{font-size:1.4rem;font-weight:600;color:var(--navy);font-style:normal}
+  .quote span{display:block;margin-top:.8rem;font-size:.9rem;font-weight:700;color:var(--grey)}
+
+  .panel{background:linear-gradient(160deg,var(--navy),var(--blue-deep));color:#fff;border-radius:var(--r-lg);padding:2.4rem}
+  .panel h3{color:#fff;margin-bottom:.6rem}
+  .panel p{color:#c7cdec}
+  .panel .row{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid #ffffff22}
+  .panel .row:last-child{border-bottom:0}
+  .panel .row b{color:#fff;font-weight:700}
+  .panel .tick{color:var(--yellow);font-weight:800}
+
+  /* Values */
+  .values{background:var(--paper)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.6rem}
+  @media(max-width:820px){.cards{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--sand);border-radius:var(--r);padding:1.8rem;transition:.2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(0,22,97,.35);border-color:var(--lilac)}
+  .card .ic{width:2.6rem;height:2.6rem;border-radius:.6rem;background:var(--lilac);color:var(--navy);
+    display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:1rem}
+  .card h3{margin-bottom:.5rem}
+  .card p{font-size:.98rem}
+
+  /* Timeline */
+  .timeline{margin-top:2.6rem;display:grid;gap:0}
+  .tl{display:grid;grid-template-columns:7rem 1fr;gap:1.6rem;padding:1.4rem 0;border-top:1px solid var(--sand)}
+  .tl .yr{font-weight:800;color:var(--blue-mid);font-size:1.1rem}
+  .tl h3{margin-bottom:.3rem}
+  .tl p{font-size:.98rem}
+  @media(max-width:600px){.tl{grid-template-columns:1fr;gap:.4rem}}
+
+  /* Team teaser */
+  .team-card{
+    display:grid;grid-template-columns:20rem 1fr;gap:0;margin-top:2.6rem;
+    background:#fff;border:1px solid var(--sand);border-radius:var(--r-lg);overflow:hidden;
+    box-shadow:0 24px 60px -30px rgba(0,22,97,.25);
+  }
+  .team-card img{width:100%;height:100%;object-fit:cover;display:block;min-height:22rem}
+  .team-card .info{padding:2.4rem;display:flex;flex-direction:column;justify-content:center}
+  .team-card .role{display:inline-flex;align-items:center;gap:.5rem;background:var(--yellow);color:var(--navy);
+    font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;
+    padding:.35rem .9rem;border-radius:999px;width:fit-content;margin-bottom:1.1rem}
+  .team-card h3{font-size:1.6rem;margin-bottom:.6rem}
+  .team-card p{font-size:1rem}
+  .team-card .meta{margin-top:1.4rem;display:grid;gap:.5rem}
+  .team-card .meta div{display:flex;gap:.6rem;font-size:.95rem;color:var(--slate)}
+  .team-card .meta b{color:var(--navy);min-width:6.5rem;font-weight:700}
+  @media(max-width:820px){.team-card{grid-template-columns:1fr}.team-card img{max-height:24rem;object-position:center 25%}}
+
+  /* CTA */
+  .cta-band{background:var(--navy);color:#fff;border-radius:var(--r-lg);padding:3.4rem;text-align:center;position:relative;overflow:hidden}
+  .cta-band:after{content:"";position:absolute;left:50%;bottom:-60%;width:40rem;height:40rem;transform:translateX(-50%);
+    border-radius:50%;background:radial-gradient(circle,rgba(75,97,209,.5),transparent 60%)}
+  .cta-band h2{color:#fff;position:relative}
+  .cta-band p{color:#c7cdec;max-width:46ch;margin:1rem auto 2rem;position:relative}
+  .cta-band .btn{position:relative;background:var(--yellow);color:var(--navy)}
+  .cta-band .btn:hover{background:#fff}
+
+  /* Footer */
+  footer{background:#050b1f;color:#aab3d4;padding:3.5rem 0 2rem;margin-top:5rem}
+  .fgrid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem}
+  footer .logo{color:#fff}
+  footer a{color:#aab3d4;font-size:.95rem;display:block;margin:.4rem 0}
+  footer a:hover{color:#fff}
+  .fcol h4{color:#fff;font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8rem}
+  .fbottom{border-top:1px solid #ffffff1a;margin-top:2.5rem;padding-top:1.5rem;font-size:.85rem;color:#6b769c}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="/" class="logo"><span class="dot"></span> Clear Click</a>
+      <div class="navlinks">
+        <a href="#story">Our Story</a>
+        <a href="#values">What We Value</a>
+        <a href="#journey">Journey</a>
+        <a href="/contact" class="btn">Work with us</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Our Mission &amp; Story</p>
+    <h1>Growth that answers to revenue, not vanity metrics.</h1>
+    <p>We started Clear Click for the brands where growth is a commercial priority, not just a marketing one. One objective, senior hands on every account, measured against outcomes that show up on the balance sheet.</p>
+    <div class="cta">
+      <a href="/contact" class="btn">Start a conversation</a>
+      <a href="#story" class="btn btn-ghost">Read our story</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="n">100%</div><div class="l">Senior-led engagements</div></div>
+    <div class="stat"><div class="n">6</div><div class="l">Integrated growth disciplines</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">Objective: revenue growth</div></div>
+    <div class="stat"><div class="n">Human&nbsp;+&nbsp;AI</div><div class="l">Not one or the other</div></div>
+  </div>
+</div>
+
+<section class="pad" id="story">
+  <div class="wrap split story">
+    <div class="lede">
+      <p class="eyebrow">Why we exist</p>
+      <h2>Most agencies sell activity. We were built to sell outcomes.</h2>
+      <p>Clear Click began with a frustration our founders kept running into on the client side: reports full of impressions and engagement, and boardrooms still asking the only question that mattered. Did it grow the business?</p>
+      <p>So we built the agency we wished we could have hired. Strategy, performance marketing and CRM under one roof, connected from the first conversation and pointed at a single objective: growing online market share in a way finance teams can see.</p>
+      <p>No junior hand-offs. No dashboards that flatter the work but dodge the result. Just senior people who own the number alongside you.</p>
+    </div>
+    <div class="panel">
+      <h3>What that looks like in practice</h3>
+      <p>Every engagement is structured from the start and measured against revenue, not marketing activity.</p>
+      <div class="row"><span class="tick">→</span><div><b>Strategy first.</b> We size the opportunity before we spend a pound of media.</div></div>
+      <div class="row"><span class="tick">→</span><div><b>One connected team.</b> SEO, paid, data, CRM and automation in the same room.</div></div>
+      <div class="row"><span class="tick">→</span><div><b>Measured on revenue.</b> Attribution and reporting built around commercial outcomes.</div></div>
+      <div class="row"><span class="tick">→</span><div><b>Human + AI.</b> Automation that frees senior time, never replaces senior judgement.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <blockquote class="quote">
+      <p>&ldquo;We work with brands where growth is a commercial priority, not just a marketing one, and we hold ourselves to the same standard we ask of every campaign: does it move the number?&rdquo;</p>
+      <span>The founding principle behind Clear Click</span>
+    </blockquote>
+  </div>
+</section>
+
+<section class="pad values" id="values">
+  <div class="wrap">
+    <div class="lede">
+      <p class="eyebrow">What we value</p>
+      <h2>The four things every engagement is built on.</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ic">01</div>
+        <h3>Outcomes over activity</h3>
+        <p>We measure ourselves against revenue and market share, not the volume of work produced. If it does not move a commercial number, it does not earn a place in the plan.</p>
+      </div>
+      <div class="card">
+        <div class="ic">02</div>
+        <h3>Senior hands, always on</h3>
+        <p>The people you meet in the pitch are the people who do the work. Every engagement is senior-led from strategy through to execution, with no drop-off to a junior desk.</p>
+      </div>
+      <div class="card">
+        <div class="ic">03</div>
+        <h3>One connected system</h3>
+        <p>Strategy, performance marketing, data and CRM are designed together, not stitched together. The joins are where most growth quietly leaks away.</p>
+      </div>
+      <div class="card">
+        <div class="ic">04</div>
+        <h3>Human + AI, deliberately</h3>
+        <p>We use automation and AI to remove the busywork and sharpen decisions, so senior judgement goes where it matters most. Collaboration, not replacement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="journey">
+  <div class="wrap">
+    <div class="lede">
+      <p class="eyebrow">Our journey</p>
+      <h2>How the agency took shape.</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl">
+        <div class="yr">The start</div>
+        <div><h3>A client-side frustration</h3><p>Founded by practitioners who were tired of marketing that reported everything except the result that mattered.</p></div>
+      </div>
+      <div class="tl">
+        <div class="yr">Early</div>
+        <div><h3>Strategy and performance, joined up</h3><p>We brought paid, organic and analytics under one senior-led roof so the strategy and the spend never drifted apart.</p></div>
+      </div>
+      <div class="tl">
+        <div class="yr">Growth</div>
+        <div><h3>CRM and customer data</h3><p>We extended into CRM and customer data, closing the loop between winning attention and turning it into revenue.</p></div>
+      </div>
+      <div class="tl">
+        <div class="yr">Today</div>
+        <div><h3>An AI-driven, human-led agency</h3><p>Six connected disciplines and a human-plus-AI way of working, trusted by brands across SaaS, ecommerce, logistics and hospitality.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="team" style="padding-top:0">
+  <div class="wrap">
+    <div class="lede">
+      <p class="eyebrow">Meet the team</p>
+      <h2>The newest addition. Pending your approval.</h2>
+    </div>
+    <div class="team-card">
+      <img src="gubek.jpg" alt="Gubek Yengkopiong">
+      <div class="info">
+        <span class="role">Intern &middot; not yet hired</span>
+        <h3>Gubek Yengkopiong</h3>
+        <p>Builds AI tools and quantitative models for fun, comfortable in front of clients, and the person who noticed this page was a coming-soon placeholder and decided to fix it rather than mention it. Happy to start at the bottom and earn the rest.</p>
+        <div class="meta">
+          <div><b>Speciality</b><span>Data &amp; analytics, AI &amp; automation, client-facing growth</span></div>
+          <div><b>Start date</b><span>As soon as you say yes</span></div>
+          <div><b>This page</b><span>Built as a working sample. The rest of the section is a yes away.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Let's talk about your growth number.</h2>
+      <p>If growth is a commercial priority for your brand, we should talk. Senior-led, measured on revenue, from the very first conversation.</p>
+      <a href="/contact" class="btn">Work with us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="logo"><span class="dot" style="background:linear-gradient(135deg,#4b61d1,#ffe734)"></span> Clear Click</div>
+        <p style="max-width:26ch;margin-top:1rem;color:#8891b5;font-size:.95rem">Performance Marketing &amp; CRM Agency. We help brands grow market share.</p>
+      </div>
+      <div class="fcol">
+        <h4>Solutions</h4>
+        <a href="/solutions/seo">SEO</a>
+        <a href="/solutions/paid-media">Paid Media</a>
+        <a href="/solutions/data-analytics">Data &amp; Analytics</a>
+        <a href="/solutions/crm">CRM &amp; Customer Data</a>
+        <a href="/solutions/ai-automation">AI &amp; Automation</a>
+      </div>
+      <div class="fcol">
+        <h4>Who We Are</h4>
+        <a href="/mission-and-story">Our Mission &amp; Story</a>
+        <a href="/ai-driven-culture">AI-Driven Culture</a>
+        <a href="/working-here">Working Here</a>
+        <a href="#team">Meet the Team</a>
+      </div>
+      <div class="fcol">
+        <h4>Get in touch</h4>
+        <a href="/contact">Contact us</a>
+        <a href="/contact">Start a project</a>
+      </div>
+    </div>
+    <div class="fbottom">© Clear Click. Performance Marketing &amp; CRM Agency, UK.</div>
+  </div>
+</footer>
+
+</body>
+</html>
